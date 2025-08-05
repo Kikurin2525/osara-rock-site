@@ -1,0 +1,1754 @@
+/* CSS変数 */
+:root {
+  --primary-color: #005A9C;
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-600: #4b5563;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --container-max-width: 1200px;
+  --section-padding: 80px 0;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* リセットCSS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.6;
+  color: var(--gray-800);
+  background-color: var(--white);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+/* 共通スタイル */
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 60px;
+  color: var(--gray-900);
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: var(--primary-color);
+}
+
+/* ボタンスタイル */
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  text-align: center;
+  transition: var(--transition);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.btn-large {
+  padding: 16px 40px;
+  font-size: 1.1rem;
+}
+
+/* ヘッダー */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  box-shadow: var(--box-shadow);
+}
+
+.header-container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo img {
+  height: 40px;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--gray-800);
+  transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-color);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 2px;
+  background-color: var(--gray-800);
+  margin: 3px 0;
+  transition: var(--transition);
+}
+
+/* メインビジュアル */
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(0, 90, 156, 0.3), rgba(0, 90, 156, 0.3)), url('main-visual.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Our Philosophy セクション */
+.philosophy {
+  padding: var(--section-padding);
+  background-color: var(--gray-50);
+}
+
+.philosophy-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.philosophy-mission {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 30px;
+  line-height: 1.4;
+}
+
+.philosophy-description {
+  font-size: 1.1rem;
+  color: var(--gray-600);
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+/* Our Business セクション */
+.business {
+  padding: var(--section-padding);
+}
+
+.business-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.business-card {
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.business-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card-content {
+  padding: 40px;
+  text-align: center;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.card-description {
+  color: var(--gray-600);
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+/* News セクション */
+.news {
+  padding: var(--section-padding);
+  background-color: var(--gray-50);
+}
+
+.news-list {
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+.news-item {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  margin-bottom: 15px;
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+}
+
+.news-item:hover {
+  transform: translateX(5px);
+}
+
+.news-date {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  margin-right: 20px;
+  min-width: 100px;
+}
+
+.news-category {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  margin-right: 20px;
+}
+
+.news-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--gray-800);
+}
+
+.news-more {
+  text-align: center;
+}
+
+/* Contact セクション */
+.contact {
+  padding: var(--section-padding);
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.contact-content {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.contact-description {
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.contact .btn-primary {
+  background-color: var(--white);
+  color: var(--primary-color);
+  border-color: var(--white);
+}
+
+.contact .btn-primary:hover {
+  background-color: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+
+/* フッター */
+.footer {
+  background-color: var(--gray-900);
+  color: var(--white);
+  padding: 60px 0 20px;
+}
+
+.footer-nav {
+  margin-bottom: 40px;
+}
+
+.footer-nav-list {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-nav-list a {
+  color: var(--gray-300);
+  transition: var(--transition);
+}
+
+.footer-nav-list a:hover {
+  color: var(--white);
+}
+
+.footer-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.footer-logo {
+  height: 50px;
+}
+
+.company-info {
+  color: var(--gray-300);
+}
+
+.footer-copyright {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid var(--gray-600);
+  color: var(--gray-300);
+  font-size: 0.9rem;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 60px 0;
+  }
+
+  .container {
+    padding: 0 15px;
+  }
+
+  /* ヘッダー */
+  .nav-list {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* メインビジュアル */
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  /* セクションタイトル */
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+  }
+
+  /* Our Philosophy */
+  .philosophy-mission {
+    font-size: 1.5rem;
+  }
+
+  /* Our Business */
+  .business-cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card-content {
+    padding: 30px;
+  }
+
+  /* News */
+  .news-item {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .news-date {
+    margin-right: 0;
+    margin-bottom: 5px;
+    min-width: auto;
+  }
+
+  .news-category {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  /* Contact */
+  .contact-title {
+    font-size: 2rem;
+  }
+
+  /* フッター */
+  .footer-nav-list {
+    gap: 15px;
+    justify-content: center;
+  }
+
+  .footer-info {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .philosophy-mission {
+    font-size: 1.3rem;
+  }
+
+  .contact-title {
+    font-size: 1.5rem;
+  }
+
+  .card-content {
+    padding: 20px;
+  }
+
+  .footer-nav-list {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* COMPANYページ専用スタイル */
+
+/* ページタイトル */
+.page-title {
+  padding: 120px 0 80px;
+  background-color: var(--gray-50);
+  text-align: center;
+}
+
+.page-title-main {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+
+.page-title-sub {
+  font-size: 1.2rem;
+  color: var(--gray-600);
+  font-weight: 400;
+}
+
+/* Philosophy ページセクション */
+.philosophy-page {
+  padding: var(--section-padding);
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.philosophy-card {
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 40px;
+  transition: var(--transition);
+}
+
+.philosophy-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.philosophy-card-full {
+  grid-column: 1 / -1;
+}
+
+.philosophy-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.philosophy-card-subtitle {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--gray-600);
+}
+
+.philosophy-card-content {
+  color: var(--gray-800);
+  line-height: 1.8;
+}
+
+.philosophy-card-content p {
+  margin-bottom: 15px;
+}
+
+.philosophy-card-content p:last-child {
+  margin-bottom: 0;
+}
+
+.values-list {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: values-counter;
+}
+
+.values-list li {
+  counter-increment: values-counter;
+  margin-bottom: 20px;
+  padding-left: 40px;
+  position: relative;
+  line-height: 1.8;
+}
+
+.values-list li::before {
+  content: counter(values-counter);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.values-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Profile セクション */
+.profile {
+  padding: var(--section-padding);
+  background-color: var(--gray-50);
+}
+
+.profile-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.profile-table {
+  width: 100%;
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+}
+
+.profile-table th,
+.profile-table td {
+  padding: 25px 30px;
+  text-align: left;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.profile-table th {
+  background-color: var(--primary-color);
+  color: var(--white);
+  font-weight: 600;
+  width: 140px;
+  min-width: 140px;
+}
+
+.profile-table td {
+  color: var(--gray-800);
+  line-height: 1.6;
+}
+
+.profile-table tr:last-child th,
+.profile-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* COMPANYページのレスポンシブ対応 */
+@media (max-width: 768px) {
+  .page-title {
+    padding: 100px 0 60px;
+  }
+
+  .page-title-main {
+    font-size: 3rem;
+  }
+
+  .page-title-sub {
+    font-size: 1rem;
+  }
+
+  .philosophy-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .philosophy-card {
+    padding: 30px;
+  }
+
+  .philosophy-card-title {
+    font-size: 1.3rem;
+  }
+
+  .values-list li {
+    padding-left: 35px;
+  }
+
+  .values-list li::before {
+    width: 25px;
+    height: 25px;
+    font-size: 0.8rem;
+  }
+
+  .profile-table {
+    font-size: 0.9rem;
+  }
+
+  .profile-table th,
+  .profile-table td {
+    padding: 20px 15px;
+  }
+
+  .profile-table th {
+    width: 100px;
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title-main {
+    font-size: 2.5rem;
+  }
+
+  .philosophy-card {
+    padding: 20px;
+  }
+
+  .philosophy-card-title {
+    font-size: 1.2rem;
+  }
+
+  .profile-table th,
+  .profile-table td {
+    padding: 15px 10px;
+    display: block;
+    width: 100%;
+  }
+
+  .profile-table th {
+    background-color: var(--gray-100);
+    color: var(--gray-800);
+    border-bottom: none;
+    padding-bottom: 5px;
+  }
+
+  .profile-table td {
+    padding-top: 5px;
+    padding-bottom: 20px;
+  }
+
+  .profile-table tr:last-child td {
+    padding-bottom: 15px;
+  }
+}
+
+/* RENTAL SPACEページ専用スタイル */
+
+/* スペースカテゴリ一覧 */
+.space-categories {
+  padding: var(--section-padding);
+}
+
+.category-section {
+  margin-bottom: 80px;
+}
+
+.category-section:last-child {
+  margin-bottom: 0;
+}
+
+.category-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.category-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: var(--primary-color);
+}
+
+.space-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.space-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.space-card-image {
+  flex: 1;
+  min-height: 350px;
+  max-width: 50%;
+}
+
+.space-card-image img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.space-card-content {
+  flex: 1;
+  padding: 50px;
+  max-width: 50%;
+}
+
+.space-card-name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.space-card-description {
+  font-size: 1.1rem;
+  color: var(--gray-600);
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+.space-card-specs {
+  margin-bottom: 30px;
+}
+
+.specs-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 15px;
+}
+
+.specs-list {
+  list-style: none;
+  padding: 0;
+}
+
+.specs-list li {
+  margin-bottom: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+}
+
+.specs-list li:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.spec-label {
+  font-weight: 600;
+  color: var(--gray-800);
+  min-width: 100px;
+  margin-right: 15px;
+}
+
+.space-card-price {
+  margin-bottom: 30px;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  background-color: var(--gray-50);
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  display: inline-block;
+}
+
+/* RENTAL SPACEページのレスポンシブ対応 */
+@media (max-width: 768px) {
+  .category-section {
+    margin-bottom: 60px;
+  }
+
+  .category-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+  }
+
+  .space-card {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .space-card-image {
+    width: 100%;
+    min-height: 250px;
+    max-width: 100%;
+  }
+
+  .space-card-image img {
+    height: 250px;
+  }
+
+  .space-card-content {
+    padding: 40px 30px;
+    max-width: 100%;
+  }
+
+  .space-card-name {
+    font-size: 1.5rem;
+  }
+
+  .space-card-description {
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+
+  .specs-title {
+    font-size: 1.1rem;
+  }
+
+  .spec-label {
+    min-width: 80px;
+    margin-right: 10px;
+  }
+
+  .price {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-section {
+    margin-bottom: 50px;
+  }
+
+  .category-title {
+    font-size: 1.5rem;
+  }
+
+  .space-card-content {
+    padding: 30px 20px;
+  }
+
+  .space-card-name {
+    font-size: 1.3rem;
+  }
+
+  .space-card-description {
+    margin-bottom: 20px;
+  }
+
+  .specs-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 0;
+  }
+
+  .spec-label {
+    margin-bottom: 5px;
+    margin-right: 0;
+    min-width: auto;
+  }
+
+  .price {
+    font-size: 1.2rem;
+    padding: 8px 15px;
+  }
+
+  .btn-large {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* CONSULTINGページ（Coming Soon）専用スタイル */
+
+/* Coming Soonセクション */
+.coming-soon {
+  padding: 120px 0;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  background-color: var(--gray-50);
+}
+
+.coming-soon-content {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.coming-soon-main {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+}
+
+.coming-soon-sub {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 40px;
+}
+
+.coming-soon-description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--gray-600);
+  margin-bottom: 50px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* CONSULTINGページのレスポンシブ対応 */
+@media (max-width: 768px) {
+  .coming-soon {
+    padding: 80px 0;
+  }
+
+  .coming-soon-main {
+    font-size: 3rem;
+  }
+
+  .coming-soon-sub {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+  }
+
+  .coming-soon-description {
+    font-size: 1rem;
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .coming-soon {
+    padding: 60px 0;
+  }
+
+  .coming-soon-main {
+    font-size: 2.5rem;
+  }
+
+  .coming-soon-sub {
+    font-size: 1.2rem;
+  }
+
+  .coming-soon-description {
+    margin-bottom: 30px;
+  }
+
+  .btn-large {
+    width: 100%;
+    padding: 16px 20px;
+  }
+}
+
+/* CONTACTページ専用スタイル */
+
+/* お問い合わせフォーム */
+.contact-form-section {
+  padding: var(--section-padding);
+  background-color: var(--gray-50);
+}
+
+.contact-form-intro {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.contact-form-intro p {
+  font-size: 1.1rem;
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--white);
+  padding: 50px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+.form-group {
+  margin-bottom: 30px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.form-label.required::after {
+  content: ' *';
+  color: #ef4444;
+  font-weight: 700;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: var(--transition);
+  background-color: var(--white);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 12px 15px;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.radio-item:hover {
+  border-color: var(--gray-300);
+  background-color: var(--gray-50);
+}
+
+.radio-item input[type="radio"] {
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.radio-item input[type="radio"]:checked + .radio-text {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.radio-item:has(input[type="radio"]:checked) {
+  border-color: var(--primary-color);
+  background-color: rgba(0, 90, 156, 0.05);
+}
+
+.radio-text {
+  font-size: 0.95rem;
+  color: var(--gray-700);
+  transition: var(--transition);
+}
+
+.form-submit {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* アクセス */
+.access {
+  padding: var(--section-padding);
+}
+
+.access-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.access-info {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.access-company {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.access-address {
+  font-size: 1.1rem;
+  color: var(--gray-600);
+  line-height: 1.8;
+}
+
+.map-container {
+  width: 100%;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 400px;
+  border: none;
+}
+
+/* CONTACTページのレスポンシブ対応 */
+@media (max-width: 768px) {
+  .contact-form {
+    padding: 40px 30px;
+    margin: 0 20px;
+  }
+
+  .radio-group {
+    gap: 10px;
+  }
+
+  .radio-item {
+    padding: 10px 12px;
+  }
+
+  .form-input,
+  .form-textarea {
+    padding: 10px 12px;
+  }
+
+  .map-container iframe {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-form {
+    padding: 30px 20px;
+    margin: 0 15px;
+  }
+
+  .form-group {
+    margin-bottom: 25px;
+  }
+
+  .form-submit {
+    margin-top: 30px;
+  }
+
+  .radio-item {
+    padding: 8px 10px;
+  }
+
+  .radio-text {
+    font-size: 0.9rem;
+  }
+
+  .access-company {
+    font-size: 1.2rem;
+  }
+
+  .access-address {
+    font-size: 1rem;
+  }
+
+  .map-container iframe {
+    height: 250px;
+  }
+}
+
+/* NEWSページ専用スタイル */
+
+/* お知らせ一覧 */
+.news-list-section {
+  padding: var(--section-padding);
+  background-color: var(--gray-50);
+}
+
+.news-list-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.news-list-item {
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  margin-bottom: 20px;
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.news-list-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.news-list-item:last-child {
+  margin-bottom: 0;
+}
+
+.news-list-date {
+  font-size: 0.95rem;
+  color: var(--gray-600);
+  font-weight: 500;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.news-list-category {
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.news-category-info {
+  background-color: var(--primary-color);
+}
+
+.news-category-campaign {
+  background-color: #059669;
+}
+
+.news-category-media {
+  background-color: #7c3aed;
+}
+
+.news-category-event {
+  background-color: #dc2626;
+}
+
+.news-list-title {
+  flex: 1;
+  margin: 0;
+  min-width: 200px;
+}
+
+.news-list-link {
+  color: var(--gray-800);
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: var(--transition);
+  line-height: 1.5;
+}
+
+.news-list-link:hover {
+  color: var(--primary-color);
+}
+
+/* NEWSページのレスポンシブ対応 */
+@media (max-width: 768px) {
+  .news-list-item {
+    padding: 25px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .news-list-date {
+    min-width: auto;
+    order: 1;
+  }
+
+  .news-list-category {
+    order: 2;
+  }
+
+  .news-list-title {
+    order: 3;
+    min-width: auto;
+    width: 100%;
+  }
+
+  .news-list-link {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .news-list-item {
+    padding: 20px 15px;
+    margin-bottom: 15px;
+    gap: 12px;
+  }
+
+  .news-list-date {
+    font-size: 0.9rem;
+  }
+
+  .news-list-category {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+  }
+
+  .news-list-link {
+    font-size: 0.95rem;
+  }
+}
+
+/* BLOGページ専用スタイル */
+
+/* ブログ記事一覧 */
+.blog-list-section {
+  padding: var(--section-padding);
+}
+
+.blog-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.blog-card {
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px -4px rgba(0, 0, 0, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.08);
+}
+
+.blog-card-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.blog-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.blog-card:hover .blog-card-image img {
+  transform: scale(1.05);
+}
+
+.blog-card-content {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.blog-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.blog-category {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.blog-category-knowhow {
+  background-color: var(--primary-color);
+}
+
+.blog-category-case {
+  background-color: #059669;
+}
+
+.blog-category-interview {
+  background-color: #7c3aed;
+}
+
+.blog-category-tips {
+  background-color: #dc2626;
+}
+
+.blog-category-business {
+  background-color: #ea580c;
+}
+
+.blog-date {
+  font-size: 0.85rem;
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.blog-card-title {
+  margin-bottom: 15px;
+}
+
+.blog-card-link {
+  color: var(--gray-900);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: var(--transition);
+}
+
+.blog-card-link:hover {
+  color: var(--primary-color);
+}
+
+.blog-card-excerpt {
+  color: var(--gray-600);
+  line-height: 1.7;
+  margin-bottom: 25px;
+  flex: 1;
+}
+
+.blog-card .btn {
+  align-self: flex-start;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+}
+
+/* BLOGページのレスポンシブ対応 */
+@media (max-width: 768px) {
+  .blog-list-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .blog-card-content {
+    padding: 25px;
+  }
+
+  .blog-card-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .blog-card-link {
+    font-size: 1.1rem;
+  }
+
+  .blog-card-excerpt {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-list-grid {
+    gap: 20px;
+  }
+
+  .blog-card-image {
+    height: 180px;
+  }
+
+  .blog-card-content {
+    padding: 20px;
+  }
+
+  .blog-card-link {
+    font-size: 1rem;
+  }
+
+  .blog-card-excerpt {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+  }
+
+  .blog-card .btn {
+    font-size: 0.85rem;
+    padding: 8px 16px;
+  }
+}
+
+/* CONTACTページのレイアウト改善 */
+
+/* ヘッダーのレイアウト修正 */
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.header .logo {
+  flex-shrink: 0;
+}
+
+.header .nav {
+  flex-grow: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ページタイトルの中央配置 */
+.page-title {
+  text-align: center;
+  padding: 120px 0 80px;
+  background-color: var(--gray-50);
+}
+
+.page-title-main {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+
+.page-title-sub {
+  font-size: 1.2rem;
+  color: var(--gray-600);
+  font-weight: 400;
+}
+
+/* フォーム全体の幅と中央配置の改善 */
+.contact-form-section {
+  padding: var(--section-padding);
+  background-color: var(--gray-50);
+}
+
+.contact-form {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: var(--white);
+  padding: 60px 50px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+/* 送信ボタンのスタイル改善 */
+.form-submit {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.form-submit .btn {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: 2px solid var(--primary-color);
+  padding: 16px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  min-width: 200px;
+  box-shadow: 0 4px 12px rgba(0, 90, 156, 0.2);
+}
+
+.form-submit .btn:hover {
+  background-color: #004080;
+  border-color: #004080;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 90, 156, 0.3);
+}
+
+.form-submit .btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 90, 156, 0.2);
+}
+
+/* CONTACTページのレスポンシブ対応の改善 */
+@media (max-width: 768px) {
+  .page-title {
+    padding: 100px 0 60px;
+  }
+
+  .page-title-main {
+    font-size: 3rem;
+  }
+
+  .page-title-sub {
+    font-size: 1rem;
+  }
+
+  .contact-form {
+    padding: 40px 30px;
+    margin: 0 20px;
+    max-width: none;
+  }
+
+  .form-submit .btn {
+    width: 100%;
+    padding: 14px 30px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title-main {
+    font-size: 2.5rem;
+  }
+
+  .contact-form {
+    padding: 30px 20px;
+    margin: 0 15px;
+  }
+
+  .form-submit {
+    margin-top: 40px;
+  }
+
+  .form-submit .btn {
+    padding: 12px 25px;
+    font-size: 0.95rem;
+  }
+}
