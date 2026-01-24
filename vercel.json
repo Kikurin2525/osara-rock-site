@@ -1,0 +1,19 @@
+{
+  "redirects": [
+    {
+      "source": "/blog",
+      "destination": "https://rental-space.net/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "https://rental-space.net/",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "https://rental-space.net/",
+      "permanent": true
+    }
+  ]
+}
