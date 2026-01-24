@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/blog",
+      "destination": "https://rental-space.net/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "https://rental-space.net/",
+      "permanent": true
+    }
+  ]
+}
